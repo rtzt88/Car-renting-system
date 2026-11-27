@@ -58,6 +58,8 @@ public class ConsoleUI {
                         System.out.println("Még nincs rögzített foglalás.");
                     } else {
                         manager.exportAllBookings();
+                        manager.exportReceiptsToTxt("bizonylatok.txt");
+                        System.out.println("\nA bizonylatok elmentve a 'bizonylatok.txt' fájlba is!");
                     }
                 }
                 case "0" -> {
@@ -124,8 +126,9 @@ public class ConsoleUI {
 
             if (scanner.nextLine().trim().equalsIgnoreCase("i")) {
                 Booking booking = manager.createBooking(customer, vehicleId, startDate, endDate);
-                System.out.println("\nSikeres foglalás!");
+                System.out.println("\nSikeres foglalás! (Mentve a '" + manager.getStorageFilePath() + "' fájlba)");
                 System.out.println(booking.export());
+            }
             } else {
                 System.out.println("Foglalás megszakítva.");
             }
