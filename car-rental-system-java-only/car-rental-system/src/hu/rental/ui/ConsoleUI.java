@@ -36,7 +36,7 @@ public class ConsoleUI {
             System.out.println("1. Járműpark és napi díjak megtekintése (részletes)");
             System.out.println("2. Járműpark gyorslista (rövid nézet)");
             System.out.println("3. Új autóbérlés / foglalás rögzítése");
-            System.out.println("4. Rögzített foglalások és bizonylatok exportálása");
+            System.out.println("4. Rögzített foglalások megtekintése és mentése .txt fájlba");
             System.out.println("0. Kilépés");
             System.out.print("Választás: ");
 
@@ -128,7 +128,6 @@ public class ConsoleUI {
                 Booking booking = manager.createBooking(customer, vehicleId, startDate, endDate);
                 System.out.println("\nSikeres foglalás! (Mentve a '" + manager.getStorageFilePath() + "' fájlba)");
                 System.out.println(booking.export());
-            }
             } else {
                 System.out.println("Foglalás megszakítva.");
             }
